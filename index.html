@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GPA Calculation</title>
+    <style>
+        body {
+            background-color: rgb(255, 255, 255);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-family: fantasy;
+            font-size: 3em;
+            margin-top: 50px;
+        }
+        
+        p {
+            color: black;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.2em;
+        }
+        .input-section {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        h2 {
+            color: red;
+            font-size: medium;
+        }
+        button{
+            color: black;
+            border-radius: 0cqi;
+
+        }
+        label{
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+        }
+        
+        .subject-input-pair {
+        margin-bottom: 20px;
+        }
+        footer{
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <h1>GPA Calculator</h1>
+    <h1></h1>
+    <h1></h1>
+    <p>This is a simple GPA calculator that calculates your GPA based on your grades and credits</p>
+    <h1></h1>
+    <h2>Note:Please Enter Grade in terms of its decimal value!</h2>
+    <h1></h1>
+    <h1></h1>
+    <div class="input-section">
+        <label for="num-subjects">Enter the number of subjects:</label>
+        <input type="number" id="num-subjects" min="1" max="10" value="1">
+        <button onclick="createSubjectInputs()">Next</button>
+    </div>
+
+    <div id="subjects-container">
+        </div>
+    
+    <div id="result"></div>
+    
+   
+</body>
+<footer>Done by Amal Frederic T</footer>
+ <script>
+    function createSubjectInputs() {
+        const numSubjects = document.getElementById('num-subjects').value;
+        const container = document.getElementById('subjects-container');
+        container.innerHTML = '';
+
+        for (let i = 1; i <= numSubjects; i++) {
+            const subjectDiv = document.createElement('div');
+            const gradeLabel = document.createElement('label');
+            gradeLabel.textContent = `Subject ${i} Grade: `;
+            const gradeInput = document.createElement('input');
+            gradeInput.type = 'number';
+            gradeInput.id = `grade-${i}`; 
+            
+            const creditLabel = document.createElement('label');
+            creditLabel.textContent = `Credits: `;
+            const creditInput = document.createElement('input');
+            creditInput.type = 'number';
+            creditInput.id = `credit-${i}`; 
+            console.log("\n");
+            subjectDiv.appendChild(gradeLabel);
+            subjectDiv.appendChild(gradeInput);
+            subjectDiv.appendChild(creditLabel);
+            subjectDiv.appendChild(creditInput);
+            subjectDiv.appendChild(document.createElement('br'));
+            container.appendChild(subjectDiv);
+        }
+
+        const calculateButton = document.createElement('button');
+        calculateButton.textContent = 'Calculate CGPA';
+        calculateButton.onclick = calculateCGPA;
+        container.appendChild(calculateButton);
+    }
+
+    function calculateCGPA() {
+        const numSubjects = document.getElementById('num-subjects').value;
+        let totalGradePoints = 0;
+        let totalCredits = 0;
+
+        for (let i = 1; i <= numSubjects; i++) {
+            const gradeInput = document.getElementById(`grade-${i}`);
+            const creditInput = document.getElementById(`credit-${i}`);
+            
+            const grade = parseFloat(gradeInput.value);
+            const credit = parseFloat(creditInput.value);
+
+            if (!isNaN(grade) && !isNaN(credit)) {
+                totalGradePoints += grade * credit;
+                totalCredits += credit;
+            } else {
+                alert(`Please enter valid numbers for Subject ${i}.`);
+                return;
+            }
+        }
+        
+        const resultDiv = document.getElementById('result');
+        if (totalCredits > 0) {
+            const cgpa = totalGradePoints / totalCredits;
+            resultDiv.textContent = `Your GPA is: ${cgpa.toFixed(2)}`;
+        } else {
+            resultDiv.textContent = 'Please enter at least one subject with a credit value greater than zero.';
+        }
+    }
+</script>
+</html>
